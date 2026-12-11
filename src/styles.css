@@ -4,3 +4,24 @@
 .lang-switch{border:1px solid #dce6dd;background:#fff;color:#285b48;border-radius:7px;padding:7px 9px;font-size:10px;font-weight:700}.hint{font-size:10px;color:#849087;line-height:1.5}.remove-photo{margin-top:8px;border:0;background:none;color:#a45c55;font-size:11px;align-self:flex-start}.resume-photo{width:70px;height:70px;border-radius:50%;object-fit:cover;float:right;margin-left:14px;border:2px solid #e1e9e1}.letter-preview{background:#fff;min-height:600px;padding:36px 32px;box-shadow:0 5px 24px #263c2d12;border:1px solid #e9ece7;color:#303b34;font:12px/1.8 Georgia,serif}.letter-preview h2{font:700 20px Manrope;color:#193e31;margin:0 0 4px}.letter-preview>p{white-space:pre-wrap;margin:17px 0}.letter-preview>p:first-of-type{font:10px 'DM Sans',sans-serif;color:#78857d;margin:0}.letter-preview hr{border:0;border-top:2px solid #315b48;margin:15px 0}.letter-date{text-align:right;color:#78857d}.match-panel{background:#fff;border:1px solid var(--line);border-radius:15px;padding:30px;max-width:1000px;margin:0 auto}.match-panel .field textarea{min-height:180px}.match-results{margin-top:22px;border-top:1px solid var(--line);padding-top:22px}.match-score{display:flex;align-items:center;gap:14px;margin-bottom:22px}.match-score strong{font:800 36px Manrope;color:var(--green)}.match-score span{font-size:12px;color:var(--muted)}.match-columns{display:grid;grid-template-columns:1fr 1fr;gap:20px}.match-columns>div>b{font-size:12px}.chip.missing{background:#f8f0e9;border-color:#ead8c6;color:#8a6144}
 @media(max-width:600px){.match-panel{padding:20px 15px}.match-columns{grid-template-columns:1fr}.letter-preview{padding:25px 20px;min-height:520px}.top-meta{gap:7px}.version{font-size:8px;padding:5px 7px}}
 @media print{body:not(.printing-letter) .letter-preview{display:none!important}body.printing-letter .topbar,body.printing-letter .hero,body.printing-letter .workspace-heading,body.printing-letter .tabs,body.printing-letter .editor,body.printing-letter .preview-title,body.printing-letter .preview-help,body.printing-letter .export,body.printing-letter .footer{display:none!important}body.printing-letter .shell{padding:0;margin:0;max-width:none}body.printing-letter .editor-layout{display:block}body.printing-letter .preview-column{display:block;border:0;padding:0;position:static}body.printing-letter .letter-preview{display:block!important;border:0;box-shadow:none;margin:0;padding:22mm 24mm;min-height:0;width:210mm;max-width:100%;font-size:11pt;line-height:1.8}body.printing-letter .resume{display:none!important}}
+
+/* Exportação separada para candidaturas híbridas e ATS */
+.export-actions{display:grid;gap:8px;margin-top:6px}
+.export-actions .export{margin-top:0}
+@media print{
+  .resume-entry{break-inside:avoid;page-break-inside:avoid}
+  .resume-body section>h4{break-after:avoid;page-break-after:avoid}
+  body.printing-ats .resume{font-family:Arial,sans-serif!important;color:#111!important;padding:14mm 16mm!important}
+  body.printing-ats .resume header,
+  body.printing-ats .resume.editorial header,
+  body.printing-ats .resume.signature header{background:#fff!important;color:#111!important;border-bottom:1px solid #222!important;border-top:0!important;border-left:0!important;border-right:0!important;margin:0 0 16px!important;padding:0 0 12px!important}
+  body.printing-ats .resume h1,
+  body.printing-ats .resume h2,
+  body.printing-ats .resume h4,
+  body.printing-ats .resume header p,
+  body.printing-ats .resume-body p,
+  body.printing-ats .resume-entry small{color:#111!important}
+  body.printing-ats .resume-photo{display:none!important}
+  body.printing-ats .resume h4{border-color:#aaa!important}
+  body.printing-ats .resume footer{display:none!important}
+}
