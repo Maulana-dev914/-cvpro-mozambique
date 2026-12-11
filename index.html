@@ -41,6 +41,40 @@
           <button id="clearCv" class="text-button" type="button" data-i18n="clear">Limpar</button>
         </div>
 
+        <div class="form-section delivery-section">
+          <p class="eyebrow">ESCOLHA INTELIGENTE</p>
+          <h3 data-i18n="deliveryTitle">Como vais entregar o currículo?</h3>
+          <label class="field"><span data-i18n="deliveryMode">Método de candidatura</span>
+            <select id="deliveryMode">
+              <option value="platform" data-i18n="deliveryPlatform">Plataforma de emprego / ATS</option>
+              <option value="email" data-i18n="deliveryEmail">Email diretamente à empresa</option>
+              <option value="physical" data-i18n="deliveryPhysical">Entrega física na empresa</option>
+              <option value="hybrid" data-i18n="deliveryHybrid">Entrega física e candidatura online</option>
+            </select>
+          </label>
+          <div id="deliveryAdvice" class="delivery-advice" aria-live="polite"></div>
+          <div id="photoControls" class="photo-controls hidden">
+            <label class="field"><span data-i18n="photoLabel">Fotografia profissional (opcional)</span><input id="photoInput" type="file" accept="image/jpeg,image/png,image/webp"></label>
+            <p class="field-help" data-i18n="photoHelp">A fotografia será guardada apenas neste navegador e usada na versão visual.</p>
+            <button type="button" class="text-button" id="removePhoto" data-i18n="removePhoto">Remover fotografia</button>
+          </div>
+          <div id="hybridControls" class="hybrid-controls hidden">
+            <label class="field"><span data-i18n="exportVersion">Versão a preparar agora</span>
+              <select id="exportVersion"><option value="ats" data-i18n="versionATS">Versão ATS (digital)</option><option value="visual" data-i18n="versionVisual">Versão visual (impressão)</option></select>
+            </label>
+          </div>
+          <div id="physicalGuide" class="physical-guide hidden">
+            <strong data-i18n="physicalGuideTitle">Preparação para entrega física</strong>
+            <ul>
+              <li data-i18n="physicalTip1">Imprime em papel A4 limpo e legível.</li>
+              <li data-i18n="physicalTip2">Usa um envelope A4 para evitar dobrar o currículo.</li>
+              <li data-i18n="physicalTip3">Identifica o envelope com o teu nome, contacto, empresa e vaga.</li>
+              <li data-i18n="physicalTip4">Inclui a carta de apresentação quando for apropriado.</li>
+            </ul>
+            <p data-i18n="physicalTip5">Confirma sempre se a empresa exige um formato específico ou dispensa fotografia.</p>
+          </div>
+        </div>
+
         <div class="form-section">
           <h3 data-i18n="personal">Informação pessoal</h3>
           <div class="field-grid">
@@ -102,10 +136,13 @@
         <div class="form-section">
           <h3 data-i18n="design">Modelo do currículo</h3>
           <div class="template-options">
+            <label class="template-choice"><input type="radio" name="template" value="ats"><span class="template-thumb ats-thumb"><i></i><i></i><i></i></span><b data-i18n="templateATS">ATS simples</b></label>
             <label class="template-choice"><input type="radio" name="template" value="classic" checked><span class="template-thumb classic-thumb"><i></i><i></i><i></i></span><b data-i18n="classic">Clássico</b></label>
             <label class="template-choice"><input type="radio" name="template" value="modern"><span class="template-thumb modern-thumb"><i></i><i></i><i></i></span><b data-i18n="modern">Moderno</b></label>
             <label class="template-choice"><input type="radio" name="template" value="minimal"><span class="template-thumb minimal-thumb"><i></i><i></i><i></i></span><b data-i18n="minimal">Minimalista</b></label>
+            <label class="template-choice"><input type="radio" name="template" value="creative"><span class="template-thumb creative-thumb"><i></i><i></i><i></i></span><b data-i18n="templateCreative">Criativo</b></label>
           </div>
+          <p class="field-help" data-i18n="templateHelp">O modelo ATS privilegia leitura automática. Os modelos visuais são mais indicados para entrega direta ou portefólio.</p>
         </div>
         <div class="editor-footer">
           <span class="save-status" id="saveStatus" data-i18n="autosaved">Guardado automaticamente neste dispositivo</span>
@@ -117,6 +154,7 @@
         <div class="preview-heading"><div><p class="eyebrow" data-i18n="livePreview">PRÉ-VISUALIZAÇÃO</p><h2 data-i18n="yourCv">O teu currículo</h2></div><span class="live-pill"><i></i> LIVE</span></div>
         <article id="cvPreview" class="paper classic">
           <div class="paper-header">
+            <img id="pPhoto" class="cv-photo hidden" alt="Fotografia do candidato">
             <h1 id="pName">O teu nome</h1><p id="pProfession" class="p-profession">Título profissional</p>
             <div id="pContact" class="p-contact">Maputo, Moçambique · email@exemplo.com · +258</div>
           </div>
