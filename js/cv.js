@@ -24,7 +24,7 @@ function addEntry(type, data={}) {
   container.append(card); renderCv();
 }
 function entries(container){return [...container.querySelectorAll(".repeat-card")].map(card=>Object.fromEntries([...card.querySelectorAll("[data-entry]")].map(el=>[el.dataset.entry,el.value])))}
-function getData(){const d={};fields.forEach(id=>d[id]=$(id).value);d.experience=entries(expList);d.education=entries(eduList);d.template=document.querySelector('input[name="template"]:checked')?.value||"classic";d.deliveryMode=$("deliveryMode").value;d.photoData=photoData;d.exportVersion=$("exportVersion").value;return d}
+function getData(){const d={};fields.forEach(id=>d[id]=$(id).value);d.experience=entries(expList);d.education=entries(eduList);d.template=document.querySelector('input[name="template"]:checked')?.value||"classic";d.cvPurpose=$("cvPurpose").value;d.deliveryMode=$("deliveryMode").value;d.photoData=photoData;d.exportVersion=$("exportVersion").value;return d}
 function setText(id,value,placeholder){$(id).textContent=value||placeholder||"";$(id).classList.toggle("placeholder",!value)}
 function renderCv(){
  const d=getData(); setText("pName",d.fullName,t("fullName"));setText("pProfession",d.profession,t("profession"));
@@ -42,12 +42,15 @@ function renderCv(){
  updateDeliveryAdvice();
 }
 function saveCv(){try{localStorage.setItem("cvpro_cv",JSON.stringify(getData()));$("saveStatus").textContent=t("autosaved")}catch(e){$("saveStatus").textContent=t("storageFull")}}
-function loadCv(){try{const d=JSON.parse(localStorage.getItem("cvpro_cv")||"{}");fields.forEach(id=>$(id).value=d[id]||"");(d.experience||[]).forEach(e=>addEntry("experience",e));(d.education||[]).forEach(e=>addEntry("education",e));if(d.template){const radio=document.querySelector(`input[name="template"][value="${d.template}"]`);if(radio)radio.checked=true}photoData=d.photoData||"";if(d.deliveryMode)$("deliveryMode").value=d.deliveryMode;if(d.exportVersion)$("exportVersion").value=d.exportVersion}catch(e){}renderCv();updateDeliveryAdvice()}
+function loadCv(){try{const d=JSON.parse(localStorage.getItem("cvpro_cv")||"{}");fields.forEach(id=>$(id).value=d[id]||"");(d.experience||[]).forEach(e=>addEntry("experience",e));(d.education||[]).forEach(e=>addEntry("education",e));if(d.template){const radio=document.querySelector(`input[name="template"][value="${d.template}"]`);if(radio)radio.checked=true}photoData=d.photoData||"";if(d.cvPurpose)$("cvPurpose").value=d.cvPurpose;if(d.deliveryMode)$("deliveryMode").value=d.deliveryMode;if(d.exportVersion)$("exportVersion").value=d.exportVersion}catch(e){}renderCv();updateDeliveryAdvice()}
 fields.forEach(id=>$(id).addEventListener("input",()=>{renderCv();saveCv()}));
 $("addExperience").addEventListener("click",()=>{addEntry("experience");saveCv()});$("addEducation").addEventListener("click",()=>{addEntry("education");saveCv()});
 document.querySelectorAll('input[name="template"]').forEach(r=>r.addEventListener("change",()=>{renderCv();saveCv()}));
 function updateDeliveryAdvice(){
  const mode=$("deliveryMode").value, hybrid=mode==="hybrid", physical=mode==="physical"||hybrid;
+ const purpose=$("cvPurpose").value;
+ const purposeMessages={general:t("purposeGeneralHelp"),first:t("purposeFirstHelp"),technical:t("purposeTechnicalHelp"),academic:t("purposeAcademicHelp"),creative:t("purposeCreativeHelp")};
+ $("purposeAdvice").textContent=purposeMessages[purpose]||purposeMessages.general;
  $("photoControls").classList.toggle("hidden",!physical);
  $("physicalGuide").classList.toggle("hidden",!physical);
  $("hybridControls").classList.toggle("hidden",!hybrid);
@@ -55,7 +58,7 @@ function updateDeliveryAdvice(){
  const current=document.querySelector('input[name="template"]:checked')?.value;
  if(!window.templateManuallyChosen||!current||((mode==="platform"||hybrid&&$("exportVersion").value==="ats")&&current!=="ats")){
    const target=document.querySelector(`input[name="template"][value="${recommendation}"]`);
-   if(target)target.checked=true;
+   if(target){target.checked=true;$("cvPreview").className="paper "+recommendation}
  }
  const advice=mode==="platform"?t("advicePlatform"):mode==="physical"?t("advicePhysical"):mode==="hybrid"?t("adviceHybrid"):t("adviceEmail");
  $("deliveryAdvice").textContent=advice;
@@ -68,6 +71,7 @@ function renderPhotoVisibility(){
  if(visible)$("pPhoto").src=photoData;
 }
 $("deliveryMode").addEventListener("change",()=>{window.templateManuallyChosen=false;updateDeliveryAdvice();renderCv();saveCv()});
+$("cvPurpose").addEventListener("change",()=>{renderCv();saveCv()});
 $("exportVersion").addEventListener("change",()=>{window.templateManuallyChosen=false;updateDeliveryAdvice();renderCv();saveCv()});
 document.querySelectorAll('input[name="template"]').forEach(r=>r.addEventListener("change",()=>{window.templateManuallyChosen=true;renderCv();saveCv()}));
 $("photoInput").addEventListener("change",event=>{
@@ -84,7 +88,7 @@ $("photoInput").addEventListener("change",event=>{
 });
 $("removePhoto").addEventListener("click",()=>{photoData="";$("photoInput").value="";renderCv();saveCv()});
 $("clearCv").addEventListener("click",()=>{if(!confirm(window.currentLang==="en"?"Clear all resume information?":"Queres apagar todos os dados do CV?"))return;fields.forEach(id=>$(id).value="");expList.innerHTML="";eduList.innerHTML="";photoData="";$("photoInput").value="";$("deliveryMode").value="platform";$("exportVersion").value="ats";window.templateManuallyChosen=false;renderCv();saveCv()});
-$("printCv").addEventListener("click",()=>{document.body.classList.remove("printing-letter");const mode=$("deliveryMode").value;if(mode==="platform"||mode==="hybrid"&&$("exportVersion").value==="ats"){const ats=document.querySelector('input[name="template"][value="ats"]');ats.checked=true;renderCv()}window.print()});
+$("printCv").addEventListener("click",()=>{document.body.classList.remove("printing-letter");const mode=$("deliveryMode").value;if(mode==="platform"||mode==="hybrid"&&$("exportVersion").value==="ats"){const ats=document.querySelector('input[name="template"][value="ats"]');ats.checked=true;window.templateManuallyChosen=false;renderCv()}window.print()});
 
 // Job matching: local, keyword-based assistance. It never creates qualifications.
 const jobTerms = ["html","css","javascript","python","excel","word","powerpoint","contabilidade","gestão","projectos","projetos","comunicação","liderança","atendimento ao cliente","vendas","marketing","redes","informática","suporte técnico","programação","análise de dados","logística","recursos humanos","administração","inglês","português","trabalho em equipa","resolução de problemas","organização","planeamento","contabilidade","finanças","desenvolvimento web","base de dados","sql","design","negociação","pesquisa","relatórios","segurança informática","manutenção","gestão de tempo"];
