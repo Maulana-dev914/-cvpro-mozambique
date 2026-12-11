@@ -25,3 +25,10 @@
   body.printing-ats .resume h4{border-color:#aaa!important}
   body.printing-ats .resume footer{display:none!important}
 }
+
+.language-list{display:grid;gap:8px;margin-top:14px}
+.language-row{display:grid;grid-template-columns:minmax(0,1fr) minmax(120px,170px) 34px;align-items:center;gap:9px;padding:8px 10px;border:1px solid #e1e9e2;background:#fff;border-radius:9px}
+.language-row b{font-size:11px;font-weight:600;color:#3c4d43;overflow-wrap:anywhere}
+.language-row select{width:100%;min-width:0;border:1px solid #dfe6df;background:#fff;border-radius:7px;padding:8px;font-size:10px;color:#33443a}
+.language-row>button{width:30px;height:30px;border:0;border-radius:7px;background:#f8efed;color:#a45c55;font-size:19px;line-height:1}
+@media(max-width:420px){.language-row{grid-template-columns:minmax(0,1fr) 34px;gap:7px}.language-row select{grid-column:1;grid-row:2}.language-row>button{grid-column:2;grid-row:1/3}}
