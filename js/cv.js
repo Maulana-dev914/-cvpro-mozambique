@@ -37,7 +37,7 @@ function renderCv(){
  const skills=d.skills.split(",").map(s=>s.trim()).filter(Boolean);$("pSkills").innerHTML="";skills.forEach(s=>{const li=document.createElement("li");li.textContent=s;$("pSkills").append(li)});
  setText("pLanguages",d.languages,"");
  $("pSkillsSection").style.display=skills.length?"":"none";$("pLanguagesSection").style.display=d.languages.trim()?"":"none";
- $("cvPreview").className="paper "+d.template;
+ $("cvPreview").className="paper "+d.template;$("cvPreview").dataset.purpose=d.cvPurpose||"general";
  const photo=$("pPhoto");photo.src=photoData||"";photo.classList.toggle("hidden",!photoData||d.template==="ats"||d.deliveryMode==="platform"||(d.deliveryMode==="hybrid"&&d.exportVersion==="ats"));
  updateDeliveryAdvice();
 }
@@ -57,7 +57,7 @@ function updateDeliveryAdvice(){
  const current=document.querySelector('input[name="template"]:checked')?.value;
  if(!window.templateManuallyChosen||!current||((mode==="platform"||hybrid&&$("exportVersion").value==="ats")&&current!=="ats")){
    const target=document.querySelector(`input[name="template"][value="${recommendation}"]`);
-   if(target){target.checked=true;$("cvPreview").className="paper "+recommendation}
+   if(target){target.checked=true;$("cvPreview").className="paper "+recommendation;$("cvPreview").dataset.purpose=purpose}
  }
  const advice=mode==="platform"?t("advicePlatform"):mode==="physical"?t("advicePhysical"):mode==="hybrid"?t("adviceHybrid"):t("adviceEmail");
  $("deliveryAdvice").textContent=advice;
