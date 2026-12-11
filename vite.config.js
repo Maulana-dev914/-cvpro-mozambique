@@ -1,6 +1,6 @@
 import { defineConfig } from 'vite';
 
 export default defineConfig({
-  base: '/-cvpro-mozambique/',
+  base: './',
   build: { outDir: 'dist', emptyOutDir: true },
 });
