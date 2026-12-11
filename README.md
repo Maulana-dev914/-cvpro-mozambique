@@ -1,4 +1,4 @@
-# CVPro Mozambique — MVP 1.2
+# CVPro Mozambique — MVP 1.3
 
 Gerador bilingue de currículos e cartas de apresentação, feito com HTML, CSS e JavaScript puro.
 
@@ -36,6 +36,12 @@ Clica em “Exportar CV em PDF” e escolhe “Guardar como PDF” na janela de 
 
 ## Adaptação à vaga
 A análise compara um conjunto inicial de competências e termos profissionais com o texto do CV e o anúncio colado pelo utilizador. A percentagem é apenas uma estimativa de correspondência lexical. Termos não encontrados são sugestões para rever, nunca qualificações a adicionar automaticamente.
+
+## Identidade visual CVPro — versão 1.3
+- Família de modelos com identidade visual própria: ATS Essencial, CVPro Clássico, CVPro Editorial, CVPro Essencial e CVPro Signature.
+- Modelos Editorial e Signature com composição de duas colunas e fotografia opcional.
+- Paleta proprietária verde-floresta, azul profundo e dourado suave, com variações discretas por objetivo profissional.
+- Pré-visualizações redesenhadas para comunicar as diferenças entre os modelos.
 
 ## Novidades da versão 1.2
 - Assistente para escolher o método de candidatura: plataforma ATS, email, entrega física ou candidatura híbrida.
