@@ -38,3 +38,6 @@
  .paper.ats .entry-sub{font-size:9pt}
  .paper.ats .cv-photo{display:none!important}
 }
+
+.paper.ats .paper-content ul{display:block;list-style:disc;padding-left:18px}
+.field select{font-size:13px;font-family:inherit}
