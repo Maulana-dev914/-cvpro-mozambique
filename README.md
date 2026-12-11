@@ -1,4 +1,4 @@
-# CVPro Mozambique — MVP 1.1
+# CVPro Mozambique — MVP 1.2
 
 Gerador bilingue de currículos e cartas de apresentação, feito com HTML, CSS e JavaScript puro.
 
@@ -36,3 +36,18 @@ Clica em “Exportar CV em PDF” e escolhe “Guardar como PDF” na janela de 
 
 ## Adaptação à vaga
 A análise compara um conjunto inicial de competências e termos profissionais com o texto do CV e o anúncio colado pelo utilizador. A percentagem é apenas uma estimativa de correspondência lexical. Termos não encontrados são sugestões para rever, nunca qualificações a adicionar automaticamente.
+
+## Novidades da versão 1.2
+- Assistente para escolher o método de candidatura: plataforma ATS, email, entrega física ou candidatura híbrida.
+- Recomendação de modelo com base no método de entrega.
+- Modelo ATS simples, sem fotografia e com estrutura de uma coluna.
+- Modelos visuais para entrega presencial e portefólio, incluindo opção de fotografia profissional.
+- Fotografia redimensionada no próprio navegador e guardada localmente; não é enviada para servidor.
+- Modo híbrido para preparar uma versão ATS e outra visual com os mesmos dados.
+- Guia de impressão e preparação de envelope A4 para entrega presencial.
+
+## Notas importantes
+- A fotografia é opcional; as instruções da empresa e as regras aplicáveis à candidatura têm prioridade.
+- Nenhum modelo garante aprovação num ATS. A leitura depende do software, do ficheiro e das regras de cada recrutador.
+- No modo híbrido, escolhe a versão ATS ou visual antes de exportar. A versão ATS oculta a fotografia.
+- A imagem é comprimida no navegador antes de ser guardada. Se o armazenamento local estiver cheio, remove a fotografia ou utiliza uma imagem menor.
