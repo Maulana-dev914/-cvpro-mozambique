@@ -57,3 +57,18 @@ A análise compara um conjunto inicial de competências e termos profissionais c
 - Nenhum modelo garante aprovação num ATS. A leitura depende do software, do ficheiro e das regras de cada recrutador.
 - No modo híbrido, escolhe a versão ATS ou visual antes de exportar. A versão ATS oculta a fotografia.
 - A imagem é comprimida no navegador antes de ser guardada. Se o armazenamento local estiver cheio, remove a fotografia ou utiliza uma imagem menor.
+
+
+## Publicação no GitHub Pages
+
+O projeto é estático e pode ser publicado gratuitamente a partir deste repositório público.
+
+1. Abre **Settings → Pages** no repositório.
+2. Em **Build and deployment → Source**, seleciona **GitHub Actions**.
+3. Guarda a configuração.
+4. Abre o separador **Actions** e acompanha a execução **Deploy CVPro Mozambique to GitHub Pages**.
+5. Quando a execução terminar com sucesso, consulta **Settings → Pages → Visit site**.
+
+O workflow em `.github/workflows/deploy.yml` publica automaticamente cada atualização feita na branch `main`. O ficheiro `.nojekyll` evita processamento Jekyll desnecessário.
+
+A publicação ainda depende de ativar GitHub Pages nas definições do repositório e de uma execução de deployment concluída com sucesso.
