@@ -1,6 +1,7 @@
 (() => {
 const $ = id => document.getElementById(id);
 const fields = ["fullName","profession","location","email","phone","website","summary","skills","languages"];
+let photoData = "";
 const expList = $("experienceList"), eduList = $("educationList");
 const t = key => window.I18N[window.currentLang || "pt"][key] || key;
 function addEntry(type, data={}) {
@@ -23,7 +24,7 @@ function addEntry(type, data={}) {
   container.append(card); renderCv();
 }
 function entries(container){return [...container.querySelectorAll(".repeat-card")].map(card=>Object.fromEntries([...card.querySelectorAll("[data-entry]")].map(el=>[el.dataset.entry,el.value])))}
-function getData(){const d={};fields.forEach(id=>d[id]=$(id).value);d.experience=entries(expList);d.education=entries(eduList);d.template=document.querySelector('input[name="template"]:checked')?.value||"classic";return d}
+function getData(){const d={};fields.forEach(id=>d[id]=$(id).value);d.experience=entries(expList);d.education=entries(eduList);d.template=document.querySelector('input[name="template"]:checked')?.value||"classic";d.deliveryMode=$("deliveryMode").value;d.photoData=photoData;d.exportVersion=$("exportVersion").value;return d}
 function setText(id,value,placeholder){$(id).textContent=value||placeholder||"";$(id).classList.toggle("placeholder",!value)}
 function renderCv(){
  const d=getData(); setText("pName",d.fullName,t("fullName"));setText("pProfession",d.profession,t("profession"));
@@ -37,14 +38,53 @@ function renderCv(){
  setText("pLanguages",d.languages,"");
  $("pSkillsSection").style.display=skills.length?"":"none";$("pLanguagesSection").style.display=d.languages.trim()?"":"none";
  $("cvPreview").className="paper "+d.template;
+ const photo=$("pPhoto");photo.src=photoData||"";photo.classList.toggle("hidden",!photoData||d.template==="ats"||d.deliveryMode==="platform"||(d.deliveryMode==="hybrid"&&d.exportVersion==="ats"));
+ updateDeliveryAdvice();
 }
-function saveCv(){localStorage.setItem("cvpro_cv",JSON.stringify(getData()));$("saveStatus").textContent=t("autosaved")}
-function loadCv(){try{const d=JSON.parse(localStorage.getItem("cvpro_cv")||"{}");fields.forEach(id=>$(id).value=d[id]||"");(d.experience||[]).forEach(e=>addEntry("experience",e));(d.education||[]).forEach(e=>addEntry("education",e));if(d.template){const radio=document.querySelector(`input[name="template"][value="${d.template}"]`);if(radio)radio.checked=true}}catch(e){}renderCv()}
+function saveCv(){try{localStorage.setItem("cvpro_cv",JSON.stringify(getData()));$("saveStatus").textContent=t("autosaved")}catch(e){$("saveStatus").textContent=t("storageFull")}}
+function loadCv(){try{const d=JSON.parse(localStorage.getItem("cvpro_cv")||"{}");fields.forEach(id=>$(id).value=d[id]||"");(d.experience||[]).forEach(e=>addEntry("experience",e));(d.education||[]).forEach(e=>addEntry("education",e));if(d.template){const radio=document.querySelector(`input[name="template"][value="${d.template}"]`);if(radio)radio.checked=true}photoData=d.photoData||"";if(d.deliveryMode)$("deliveryMode").value=d.deliveryMode;if(d.exportVersion)$("exportVersion").value=d.exportVersion}catch(e){}renderCv();updateDeliveryAdvice()}
 fields.forEach(id=>$(id).addEventListener("input",()=>{renderCv();saveCv()}));
 $("addExperience").addEventListener("click",()=>{addEntry("experience");saveCv()});$("addEducation").addEventListener("click",()=>{addEntry("education");saveCv()});
 document.querySelectorAll('input[name="template"]').forEach(r=>r.addEventListener("change",()=>{renderCv();saveCv()}));
-$("clearCv").addEventListener("click",()=>{if(!confirm(window.currentLang==="en"?"Clear all resume information?":"Queres apagar todos os dados do CV?"))return;fields.forEach(id=>$(id).value="");expList.innerHTML="";eduList.innerHTML="";renderCv();saveCv()});
-$("printCv").addEventListener("click",()=>{document.body.classList.remove("printing-letter");window.print()});
+function updateDeliveryAdvice(){
+ const mode=$("deliveryMode").value, hybrid=mode==="hybrid", physical=mode==="physical"||hybrid;
+ $("photoControls").classList.toggle("hidden",!physical);
+ $("physicalGuide").classList.toggle("hidden",!physical);
+ $("hybridControls").classList.toggle("hidden",!hybrid);
+ let recommendation=mode==="platform"?"ats":mode==="physical"?"modern":mode==="hybrid"?$("exportVersion").value==="ats"?"ats":"modern":"classic";
+ const current=document.querySelector('input[name="template"]:checked')?.value;
+ if(!window.templateManuallyChosen||!current||((mode==="platform"||hybrid&&$("exportVersion").value==="ats")&&current!=="ats")){
+   const target=document.querySelector(`input[name="template"][value="${recommendation}"]`);
+   if(target)target.checked=true;
+ }
+ const advice=mode==="platform"?t("advicePlatform"):mode==="physical"?t("advicePhysical"):mode==="hybrid"?t("adviceHybrid"):t("adviceEmail");
+ $("deliveryAdvice").textContent=advice;
+ renderPhotoVisibility();
+}
+function renderPhotoVisibility(){
+ const mode=$("deliveryMode").value, template=document.querySelector('input[name="template"]:checked')?.value;
+ const visible=!!photoData&&(mode==="physical"||mode==="hybrid")&&template!=="ats"&&!(mode==="hybrid"&&$("exportVersion").value==="ats");
+ $("pPhoto").classList.toggle("hidden",!visible);
+ if(visible)$("pPhoto").src=photoData;
+}
+$("deliveryMode").addEventListener("change",()=>{window.templateManuallyChosen=false;updateDeliveryAdvice();renderCv();saveCv()});
+$("exportVersion").addEventListener("change",()=>{window.templateManuallyChosen=false;updateDeliveryAdvice();renderCv();saveCv()});
+document.querySelectorAll('input[name="template"]').forEach(r=>r.addEventListener("change",()=>{window.templateManuallyChosen=true;renderCv();saveCv()}));
+$("photoInput").addEventListener("change",event=>{
+ const file=event.target.files&&event.target.files[0];if(!file)return;
+ if(!["image/jpeg","image/png","image/webp"].includes(file.type)){alert(t("photoInvalid"));event.target.value="";return}
+ const reader=new FileReader();reader.onload=()=>{
+  const img=new Image();img.onload=()=>{
+   const max=560,scale=Math.min(1,max/Math.max(img.width,img.height)),canvas=document.createElement("canvas");
+   canvas.width=Math.round(img.width*scale);canvas.height=Math.round(img.height*scale);
+   canvas.getContext("2d").drawImage(img,0,0,canvas.width,canvas.height);
+   photoData=canvas.toDataURL("image/jpeg",.76);renderCv();saveCv();
+  };img.src=reader.result;
+ };reader.readAsDataURL(file);
+});
+$("removePhoto").addEventListener("click",()=>{photoData="";$("photoInput").value="";renderCv();saveCv()});
+$("clearCv").addEventListener("click",()=>{if(!confirm(window.currentLang==="en"?"Clear all resume information?":"Queres apagar todos os dados do CV?"))return;fields.forEach(id=>$(id).value="");expList.innerHTML="";eduList.innerHTML="";photoData="";$("photoInput").value="";$("deliveryMode").value="platform";$("exportVersion").value="ats";window.templateManuallyChosen=false;renderCv();saveCv()});
+$("printCv").addEventListener("click",()=>{document.body.classList.remove("printing-letter");const mode=$("deliveryMode").value;if(mode==="platform"||mode==="hybrid"&&$("exportVersion").value==="ats"){const ats=document.querySelector('input[name="template"][value="ats"]');ats.checked=true;renderCv()}window.print()});
 
 // Job matching: local, keyword-based assistance. It never creates qualifications.
 const jobTerms = ["html","css","javascript","python","excel","word","powerpoint","contabilidade","gestão","projectos","projetos","comunicação","liderança","atendimento ao cliente","vendas","marketing","redes","informática","suporte técnico","programação","análise de dados","logística","recursos humanos","administração","inglês","português","trabalho em equipa","resolução de problemas","organização","planeamento","contabilidade","finanças","desenvolvimento web","base de dados","sql","design","negociação","pesquisa","relatórios","segurança informática","manutenção","gestão de tempo"];
