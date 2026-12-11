@@ -34,14 +34,14 @@ npm run preview
 - Orientações para impressão e entrega física.
 - Comparação local de palavras-chave entre o anúncio e o perfil.
 - Interface inicial em português e inglês.
-- Impressão A4 para guardar como PDF pelo navegador.
+- Exportação de PDF A4 pelo navegador, com versão visual e versão simplificada ATS em separado quando a entrega é por plataforma ou híbrida.
 - Configuração Vite com caminhos relativos para alojamento estático.
 
 ## Limitações importantes
 
 - A análise de vagas é lexical e simples; não é IA, não é avaliação semântica e não prevê contratação.
 - A tradução inglesa cobre os principais fluxos, mas ainda precisa de revisão completa de todos os rótulos e conteúdos do documento exportado.
-- Os modelos são uma primeira implementação visual e precisam de revisão editorial, paginação e testes de impressão.
+- Os modelos são uma primeira implementação visual; a versão ATS tem uma exportação monocromática e sem fotografia, mas precisa de testes com sistemas reais de recrutamento e revisão de paginação.
 - A carta de apresentação ainda precisa de revisão do texto em inglês e de opções de modelos.
 - O armazenamento local não sincroniza entre dispositivos. Os dados podem desaparecer se o utilizador limpar os dados do navegador.
 - Fotografias e currículos podem conter dados pessoais. O utilizador deve evitar dispositivos partilhados e remover os dados após utilização, se necessário.
@@ -54,7 +54,7 @@ O workflow `.github/workflows/react-v2-check.yml` está preparado para executar 
 A V2 **não está publicada nem substituiu a versão principal**. Antes da promoção, validar:
 1. Compilação Vite no GitHub Actions.
 2. Formulários e gravação/recuperação em Chrome desktop e Android.
-3. Exportação PDF A4 e quebra de páginas.
+3. Exportação PDF A4, versão visual, versão ATS e quebra de páginas.
 4. Modelos ATS e visuais, com e sem fotografia.
 5. Fluxos completos em português e inglês.
 6. Acessibilidade, validação dos campos e tratamento de dados locais.
