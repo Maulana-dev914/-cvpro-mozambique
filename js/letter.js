@@ -18,6 +18,7 @@ function save(){const d={};ids.forEach(id=>d[id]=$(id).value);localStorage.setIt
 function load(){try{const d=JSON.parse(localStorage.getItem("cvpro_letter")||"{}");ids.forEach(id=>$(id).value=d[id]||"")}catch(e){}render()}
 ids.forEach(id=>$(id).addEventListener("input",()=>{render();save()}));
 $("clearLetter").addEventListener("click",()=>{if(!confirm(window.currentLang==="en"?"Clear all letter information?":"Queres apagar todos os dados da carta?"))return;ids.forEach(id=>$(id).value="");render();save()});
-$("printLetter").addEventListener("click",()=>{window.print()});
+$("printLetter").addEventListener("click",()=>{document.body.classList.remove("printing-cv");document.body.classList.add("printing-letter");window.print()});
+window.addEventListener("afterprint",()=>document.body.classList.remove("printing-cv","printing-letter"));
 window.renderLetter=render;window.loadLetter=load;
 })();
