@@ -1,4 +1,4 @@
-name: Deploy CVPro Mozambique to GitHub Pages
+name: Deploy CVPro Mozambique (Next.js)
 
 on:
   push:
@@ -20,20 +20,20 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v4
-      - name: Setup Node
+      - name: Setup Node.js
         uses: actions/setup-node@v4
         with:
           node-version: 22
       - name: Install dependencies
         run: npm install
-      - name: Build React application
+      - name: Build static Next.js site
         run: npm run build
       - name: Configure GitHub Pages
         uses: actions/configure-pages@v5
-      - name: Upload compiled site
+      - name: Upload static export
         uses: actions/upload-pages-artifact@v3
         with:
-          path: ./dist
+          path: ./out
   deploy:
     environment:
       name: github-pages
@@ -41,6 +41,6 @@ jobs:
     runs-on: ubuntu-latest
     needs: build
     steps:
-      - name: Deploy
+      - name: Deploy to GitHub Pages
         id: deployment
         uses: actions/deploy-pages@v4
