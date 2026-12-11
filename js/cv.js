@@ -45,7 +45,6 @@ function saveCv(){try{localStorage.setItem("cvpro_cv",JSON.stringify(getData()))
 function loadCv(){try{const d=JSON.parse(localStorage.getItem("cvpro_cv")||"{}");fields.forEach(id=>$(id).value=d[id]||"");(d.experience||[]).forEach(e=>addEntry("experience",e));(d.education||[]).forEach(e=>addEntry("education",e));if(d.template){const radio=document.querySelector(`input[name="template"][value="${d.template}"]`);if(radio)radio.checked=true}photoData=d.photoData||"";if(d.cvPurpose)$("cvPurpose").value=d.cvPurpose;if(d.deliveryMode)$("deliveryMode").value=d.deliveryMode;if(d.exportVersion)$("exportVersion").value=d.exportVersion}catch(e){}renderCv();updateDeliveryAdvice()}
 fields.forEach(id=>$(id).addEventListener("input",()=>{renderCv();saveCv()}));
 $("addExperience").addEventListener("click",()=>{addEntry("experience");saveCv()});$("addEducation").addEventListener("click",()=>{addEntry("education");saveCv()});
-document.querySelectorAll('input[name="template"]').forEach(r=>r.addEventListener("change",()=>{renderCv();saveCv()}));
 function updateDeliveryAdvice(){
  const mode=$("deliveryMode").value, hybrid=mode==="hybrid", physical=mode==="physical"||hybrid;
  const purpose=$("cvPurpose").value;
@@ -87,7 +86,7 @@ $("photoInput").addEventListener("change",event=>{
  };reader.readAsDataURL(file);
 });
 $("removePhoto").addEventListener("click",()=>{photoData="";$("photoInput").value="";renderCv();saveCv()});
-$("clearCv").addEventListener("click",()=>{if(!confirm(window.currentLang==="en"?"Clear all resume information?":"Queres apagar todos os dados do CV?"))return;fields.forEach(id=>$(id).value="");expList.innerHTML="";eduList.innerHTML="";photoData="";$("photoInput").value="";$("deliveryMode").value="platform";$("exportVersion").value="ats";window.templateManuallyChosen=false;renderCv();saveCv()});
+$("clearCv").addEventListener("click",()=>{if(!confirm(window.currentLang==="en"?"Clear all resume information?":"Queres apagar todos os dados do CV?"))return;fields.forEach(id=>$(id).value="");expList.innerHTML="";eduList.innerHTML="";photoData="";$("photoInput").value="";$("cvPurpose").value="general";$("deliveryMode").value="platform";$("exportVersion").value="ats";window.templateManuallyChosen=false;renderCv();saveCv()});
 $("printCv").addEventListener("click",()=>{document.body.classList.remove("printing-letter");const mode=$("deliveryMode").value;if(mode==="platform"||mode==="hybrid"&&$("exportVersion").value==="ats"){const ats=document.querySelector('input[name="template"][value="ats"]');ats.checked=true;window.templateManuallyChosen=false;renderCv()}window.print()});
 
 // Job matching: local, keyword-based assistance. It never creates qualifications.
