@@ -1,0 +1,189 @@
+<!doctype html>
+<html lang="pt">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="CVPro Mozambique — crie currículos e cartas de apresentação profissionais gratuitamente.">
+  <title>CVPro Mozambique — Criador de CV</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#" aria-label="CVPro Mozambique início">
+      <span class="brand-mark">CV</span>
+      <span><strong>CVPro</strong><small>MOZAMBIQUE</small></span>
+    </a>
+    <div class="top-actions">
+      <span class="privacy"><span class="privacy-dot"></span><span data-i18n="private">Os teus dados ficam no teu dispositivo</span></span>
+      <button class="btn btn-ghost btn-small" id="languageBtn" type="button">EN</button>
+    </div>
+  </header>
+
+  <main class="app-shell">
+    <section class="intro">
+      <div>
+        <p class="eyebrow" data-i18n="eyebrow">DOCUMENTOS PROFISSIONAIS, SEM COMPLICAÇÕES</p>
+        <h1 data-i18n="headline">O próximo passo da tua carreira começa aqui.</h1>
+        <p class="intro-copy" data-i18n="intro">Cria um currículo claro e uma carta de apresentação profissional. Preenche os teus dados, escolhe um modelo e exporta para PDF.</p>
+      </div>
+      <div class="intro-note"><span class="spark">✦</span><span data-i18n="freeNote">Gratuito · Sem registo · Em português e inglês</span></div>
+    </section>
+
+    <nav class="tabs" aria-label="Tipo de documento">
+      <button class="tab active" data-tab="cv" type="button"><span>▤</span><span data-i18n="cvTab">Currículo (CV)</span></button>
+      <button class="tab" data-tab="letter" type="button"><span>✉</span><span data-i18n="letterTab">Carta de apresentação</span></button>
+    </nav>
+
+    <section id="cvPanel" class="workspace">
+      <div class="editor-panel">
+        <div class="panel-heading">
+          <div><p class="eyebrow" data-i18n="builder">CONSTRUTOR</p><h2 data-i18n="yourDetails">Os teus dados</h2></div>
+          <button id="clearCv" class="text-button" type="button" data-i18n="clear">Limpar</button>
+        </div>
+
+        <div class="form-section">
+          <h3 data-i18n="personal">Informação pessoal</h3>
+          <div class="field-grid">
+            <label class="field full"><span data-i18n="fullName">Nome completo</span><input id="fullName" autocomplete="name" placeholder="Ex.: Ana Manuel"></label>
+            <label class="field"><span data-i18n="profession">Profissão / Título</span><input id="profession" placeholder="Ex.: Técnica de Contabilidade"></label>
+            <label class="field"><span data-i18n="location">Cidade, país</span><input id="location" placeholder="Ex.: Maputo, Moçambique"></label>
+            <label class="field"><span data-i18n="email">Email</span><input id="email" type="email" autocomplete="email" placeholder="nome@email.com"></label>
+            <label class="field"><span data-i18n="phone">Telefone</span><input id="phone" autocomplete="tel" placeholder="+258 8X XXX XXXX"></label>
+            <label class="field full"><span data-i18n="linkedin">LinkedIn / Portefólio (opcional)</span><input id="website" placeholder="linkedin.com/in/..."></label>
+          </div>
+        </div>
+
+        <div class="form-section">
+          <h3 data-i18n="summary">Perfil profissional</h3>
+          <label class="field"><span data-i18n="summaryHint">Apresenta-te em 2–4 frases</span><textarea id="summary" rows="4" placeholder="Profissional dedicado, com experiência em..."></textarea></label>
+        </div>
+
+        <div class="form-section">
+          <div class="section-title-row"><h3 data-i18n="experience">Experiência profissional</h3><button class="add-button" id="addExperience" type="button">+ <span data-i18n="add">Adicionar</span></button></div>
+          <div id="experienceList" class="repeat-list"></div>
+        </div>
+
+        <div class="form-section">
+          <div class="section-title-row"><h3 data-i18n="education">Formação académica</h3><button class="add-button" id="addEducation" type="button">+ <span data-i18n="add">Adicionar</span></button></div>
+          <div id="educationList" class="repeat-list"></div>
+        </div>
+
+        <div class="form-section">
+          <h3 data-i18n="skills">Competências</h3>
+          <label class="field"><span data-i18n="skillsHint">Separa as competências por vírgulas</span><textarea id="skills" rows="3" placeholder="Comunicação, Excel, Gestão de projectos..."></textarea></label>
+        </div>
+
+        <div class="form-section">
+          <h3 data-i18n="languages">Idiomas</h3>
+          <label class="field"><span data-i18n="languagesHint">Ex.: Português (nativo), Inglês (intermédio)</span><input id="languages" placeholder="Português, Inglês..."></label>
+        </div>
+
+        <div class="form-section job-adapter">
+          <p class="eyebrow">FERRAMENTA DIFERENCIADORA</p>
+          <h3 data-i18n="jobAdapter">Adaptar CV à vaga</h3>
+          <p class="adapter-description" data-i18n="jobAdapterIntro">Insere o anúncio da oportunidade. Vamos comparar os requisitos com o teu CV e sugerir melhorias sem inventar qualificações.</p>
+          <div class="field-grid">
+            <label class="field"><span data-i18n="jobTitle">Título da vaga</span><input id="jobTitle" placeholder="Ex.: Assistente de Recursos Humanos"></label>
+            <label class="field"><span data-i18n="jobCompany">Empresa</span><input id="jobCompany" placeholder="Nome da empresa"></label>
+            <label class="field full"><span data-i18n="jobDescription">Descrição e requisitos da vaga</span><textarea id="jobDescription" rows="6" placeholder="Cola aqui o anúncio da vaga, incluindo responsabilidades e requisitos..."></textarea></label>
+          </div>
+          <button class="btn btn-primary adapter-button" id="analyzeJob" type="button" data-i18n="analyzeJob">Analisar compatibilidade</button>
+          <div id="jobResults" class="job-results hidden" aria-live="polite">
+            <div class="match-header"><div><span class="match-label" data-i18n="matchEstimate">Correspondência de palavras-chave</span><strong id="matchScore">0%</strong></div><div class="match-track"><i id="matchBar"></i></div></div>
+            <div class="match-columns">
+              <div><h4 data-i18n="foundKeywords">Encontradas no teu CV</h4><div id="matchedKeywords" class="keyword-list"></div></div>
+              <div><h4 data-i18n="missingKeywords">Não identificadas</h4><div id="missingKeywords" class="keyword-list"></div></div>
+            </div>
+            <div class="adapter-advice"><strong data-i18n="suggestions">Sugestões de melhoria</strong><ul id="jobSuggestions"></ul></div>
+            <p class="adapter-disclaimer" data-i18n="matchDisclaimer">Esta percentagem é uma estimativa baseada em palavras-chave, não uma probabilidade de contratação. Confirma todos os requisitos e nunca acrescentes competências ou experiências que não possuis.</p>
+            <button class="btn btn-ghost adapter-button" id="useJobInLetter" type="button" data-i18n="useJobLetter">Usar vaga na carta de apresentação</button>
+          </div>
+        </div>
+        <div class="form-section">
+          <h3 data-i18n="design">Modelo do currículo</h3>
+          <div class="template-options">
+            <label class="template-choice"><input type="radio" name="template" value="classic" checked><span class="template-thumb classic-thumb"><i></i><i></i><i></i></span><b data-i18n="classic">Clássico</b></label>
+            <label class="template-choice"><input type="radio" name="template" value="modern"><span class="template-thumb modern-thumb"><i></i><i></i><i></i></span><b data-i18n="modern">Moderno</b></label>
+            <label class="template-choice"><input type="radio" name="template" value="minimal"><span class="template-thumb minimal-thumb"><i></i><i></i><i></i></span><b data-i18n="minimal">Minimalista</b></label>
+          </div>
+        </div>
+        <div class="editor-footer">
+          <span class="save-status" id="saveStatus" data-i18n="autosaved">Guardado automaticamente neste dispositivo</span>
+          <button class="btn btn-primary" id="printCv" type="button"><span>↓</span> <span data-i18n="downloadPdf">Exportar CV em PDF</span></button>
+        </div>
+      </div>
+
+      <aside class="preview-panel">
+        <div class="preview-heading"><div><p class="eyebrow" data-i18n="livePreview">PRÉ-VISUALIZAÇÃO</p><h2 data-i18n="yourCv">O teu currículo</h2></div><span class="live-pill"><i></i> LIVE</span></div>
+        <article id="cvPreview" class="paper classic">
+          <div class="paper-header">
+            <h1 id="pName">O teu nome</h1><p id="pProfession" class="p-profession">Título profissional</p>
+            <div id="pContact" class="p-contact">Maputo, Moçambique · email@exemplo.com · +258</div>
+          </div>
+          <div class="paper-content">
+            <section id="pSummarySection"><h2 data-i18n="profile">PERFIL</h2><p id="pSummary" class="placeholder">O teu perfil profissional aparecerá aqui.</p></section>
+            <section id="pExperienceSection"><h2 data-i18n="experience">EXPERIÊNCIA PROFISSIONAL</h2><div id="pExperience"><p class="placeholder">Adiciona a tua experiência profissional.</p></div></section>
+            <section id="pEducationSection"><h2 data-i18n="education">FORMAÇÃO ACADÉMICA</h2><div id="pEducation"><p class="placeholder">Adiciona a tua formação.</p></div></section>
+            <section id="pSkillsSection"><h2 data-i18n="skills">COMPETÊNCIAS</h2><ul id="pSkills"></ul></section>
+            <section id="pLanguagesSection"><h2 data-i18n="languages">IDIOMAS</h2><p id="pLanguages"></p></section>
+          </div>
+          <div class="paper-foot">CVPro Mozambique</div>
+        </article>
+        <p class="preview-tip" data-i18n="previewTip">Dica: mantém o CV claro, verdadeiro e preferencialmente com 1–2 páginas.</p>
+      </aside>
+    </section>
+
+    <section id="letterPanel" class="workspace hidden">
+      <div class="editor-panel">
+        <div class="panel-heading"><div><p class="eyebrow" data-i18n="letterBuilder">CONSTRUTOR DE CARTA</p><h2 data-i18n="letterDetails">Detalhes da candidatura</h2></div><button id="clearLetter" class="text-button" type="button" data-i18n="clear">Limpar</button></div>
+        <div class="form-section">
+          <h3 data-i18n="sender">Os teus dados</h3>
+          <div class="field-grid">
+            <label class="field full"><span data-i18n="fullName">Nome completo</span><input id="lName" placeholder="O teu nome"></label>
+            <label class="field"><span data-i18n="email">Email</span><input id="lEmail" type="email" placeholder="nome@email.com"></label>
+            <label class="field"><span data-i18n="phone">Telefone</span><input id="lPhone" placeholder="+258 ..."></label>
+            <label class="field full"><span data-i18n="location">Cidade, país</span><input id="lLocation" placeholder="Maputo, Moçambique"></label>
+          </div>
+        </div>
+        <div class="form-section">
+          <h3 data-i18n="recipient">Destinatário e vaga</h3>
+          <div class="field-grid">
+            <label class="field"><span data-i18n="company">Empresa</span><input id="company" placeholder="Nome da empresa"></label>
+            <label class="field"><span data-i18n="role">Vaga pretendida</span><input id="role" placeholder="Ex.: Assistente Administrativo"></label>
+            <label class="field full"><span data-i18n="recipientName">Nome do destinatário (opcional)</span><input id="recipientName" placeholder="Ex.: Departamento de Recursos Humanos"></label>
+          </div>
+        </div>
+        <div class="form-section">
+          <h3 data-i18n="letterContent">Conteúdo da carta</h3>
+          <label class="field"><span data-i18n="opening">Parágrafo de apresentação</span><textarea id="opening" rows="3" placeholder="Venho por este meio manifestar o meu interesse..."></textarea></label>
+          <label class="field"><span data-i18n="strengths">Experiência e pontos fortes</span><textarea id="strengths" rows="5" placeholder="A minha formação e experiência permitiram-me..."></textarea></label>
+          <label class="field"><span data-i18n="closing">Parágrafo final</span><textarea id="closing" rows="3" placeholder="Agradeço a atenção dispensada e fico disponível..."></textarea></label>
+        </div>
+        <div class="editor-footer"><span class="save-status" data-i18n="letterTip">Revê os dados antes de enviar.</span><button class="btn btn-primary" id="printLetter" type="button"><span>↓</span> <span data-i18n="downloadLetter">Exportar carta em PDF</span></button></div>
+      </div>
+      <aside class="preview-panel">
+        <div class="preview-heading"><div><p class="eyebrow" data-i18n="livePreview">PRÉ-VISUALIZAÇÃO</p><h2 data-i18n="yourLetter">A tua carta</h2></div><span class="live-pill"><i></i> LIVE</span></div>
+        <article class="paper letter-paper" id="letterPreview">
+          <div class="letter-sender"><h1 id="plName">O teu nome</h1><p id="plContact">email@exemplo.com · +258</p><p id="plLocation">Maputo, Moçambique</p></div>
+          <p class="letter-date" id="plDate"></p>
+          <p id="plRecipient">Departamento de Recursos Humanos</p>
+          <p><strong id="plSubject">Assunto: Candidatura</strong></p>
+          <p id="plGreeting">Exmos. Senhores,</p>
+          <p id="plOpening" class="placeholder">O teu parágrafo de apresentação aparecerá aqui.</p>
+          <p id="plStrengths" class="placeholder">Descreve aqui a tua experiência e os teus pontos fortes.</p>
+          <p id="plClosing" class="placeholder">O teu parágrafo final aparecerá aqui.</p>
+          <p id="plSignoff">Com os melhores cumprimentos,</p>
+          <p class="letter-signature" id="plSignature">O teu nome</p>
+          <div class="paper-foot">CVPro Mozambique</div>
+        </article>
+      </aside>
+    </section>
+
+    <footer class="site-footer"><span>© 2026 CVPro Mozambique</span><span data-i18n="footerPrivacy">Os teus dados são guardados localmente no teu navegador.</span></footer>
+  </main>
+  <script src="js/translations.js"></script>
+  <script src="js/cv.js"></script>
+  <script src="js/letter.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
