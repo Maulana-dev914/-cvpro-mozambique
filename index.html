@@ -118,25 +118,31 @@
 
         <div class="form-section">
           <h3 data-i18n="skills">Competências</h3>
-          <label class="field"><span data-i18n="skillsHint">Escolhe sugestões ou escreve as tuas competências</span><input id="skills" type="text" list="skillsOptions" autocomplete="off" placeholder="Escolhe ou escreve; separa várias por vírgulas"></label>
-          <datalist id="skillsOptions">
-            <option value="Comunicação"><option value="Trabalho em equipa"><option value="Liderança"><option value="Organização"><option value="Resolução de problemas"><option value="Gestão de tempo"><option value="Atendimento ao cliente"><option value="Vendas"><option value="Marketing"><option value="Negociação"><option value="Excel"><option value="Microsoft Word"><option value="PowerPoint"><option value="Contabilidade"><option value="Gestão de projectos"><option value="Análise de dados"><option value="Programação"><option value="HTML"><option value="CSS"><option value="JavaScript"><option value="Python"><option value="Redes de computadores"><option value="Suporte técnico"><option value="Manutenção informática"><option value="Desenvolvimento web"><option value="Base de dados"><option value="SQL"><option value="Design gráfico"><option value="Logística"><option value="Recursos humanos"><option value="Administração"><option value="Pesquisa"><option value="Elaboração de relatórios">
-          </datalist>
-          <p class="field-help">Podes escolher uma sugestão ou escrever uma competência personalizada. Para adicionar várias, separa-as por vírgulas.</p>
+          <label class="field"><span>Escolhe uma competência na lista</span>
+            <select id="skillPicker">
+              <option value="">— Ver competências disponíveis —</option>
+              <option>Comunicação</option><option>Trabalho em equipa</option><option>Liderança</option><option>Organização</option><option>Resolução de problemas</option><option>Gestão de tempo</option><option>Atendimento ao cliente</option><option>Vendas</option><option>Marketing</option><option>Negociação</option><option>Excel</option><option>Microsoft Word</option><option>PowerPoint</option><option>Contabilidade</option><option>Gestão de projectos</option><option>Análise de dados</option><option>Programação</option><option>HTML</option><option>CSS</option><option>JavaScript</option><option>Python</option><option>Redes de computadores</option><option>Suporte técnico</option><option>Manutenção informática</option><option>Desenvolvimento web</option><option>Base de dados</option><option>SQL</option><option>Design gráfico</option><option>Logística</option><option>Recursos humanos</option><option>Administração</option><option>Pesquisa</option><option>Elaboração de relatórios</option>
+            </select>
+          </label>
+          <label class="field"><span>As tuas competências selecionadas (também podes escrever)</span><input id="skills" type="text" autocomplete="off" placeholder="Ex.: Comunicação, Excel, HTML"></label>
+          <p class="field-help">Seleciona uma competência na lista para a adicionar. Repete para incluir várias. Também podes escrever competências personalizadas, separadas por vírgulas.</p>
         </div>
 
         <div class="form-section">
           <h3 data-i18n="languages">Idiomas</h3>
-          <label class="field"><span data-i18n="languagesHint">Escolhe idiomas com o respetivo nível ou escreve os teus</span><input id="languages" type="text" list="languageOptions" autocomplete="off" placeholder="Escolhe ou escreve; separa vários por vírgulas"></label>
-          <datalist id="languageOptions">
-            <option value="Português — Nativo"><option value="Português — Fluente"><option value="Português — Intermédio"><option value="Português — Básico">
-            <option value="Inglês — Nativo"><option value="Inglês — Fluente"><option value="Inglês — Intermédio"><option value="Inglês — Básico">
-            <option value="Francês — Fluente"><option value="Francês — Intermédio"><option value="Francês — Básico">
-            <option value="Espanhol — Fluente"><option value="Espanhol — Intermédio"><option value="Espanhol — Básico">
-            <option value="Changana — Nativo"><option value="Changana — Fluente"><option value="Changana — Intermédio">
-            <option value="Emakhuwa — Nativo"><option value="Emakhuwa — Fluente"><option value="Cisena — Nativo"><option value="Cisena — Fluente"><option value="Cindau — Nativo"><option value="Cindau — Fluente"><option value="Cinyanja — Nativo"><option value="Cinyanja — Fluente">
-          </datalist>
-          <p class="field-help">Indica o nível real de domínio: nativo, fluente, intermédio ou básico. Podes adicionar vários idiomas separados por vírgulas.</p>
+          <label class="field"><span>Escolhe idioma e nível</span>
+            <select id="languagePicker">
+              <option value="">— Ver idiomas disponíveis —</option>
+              <option>Português — Nativo</option><option>Português — Fluente</option><option>Português — Intermédio</option><option>Português — Básico</option>
+              <option>Inglês — Nativo</option><option>Inglês — Fluente</option><option>Inglês — Intermédio</option><option>Inglês — Básico</option>
+              <option>Francês — Fluente</option><option>Francês — Intermédio</option><option>Francês — Básico</option>
+              <option>Espanhol — Fluente</option><option>Espanhol — Intermédio</option><option>Espanhol — Básico</option>
+              <option>Changana — Nativo</option><option>Changana — Fluente</option><option>Changana — Intermédio</option>
+              <option>Emakhuwa — Nativo</option><option>Emakhuwa — Fluente</option><option>Cisena — Nativo</option><option>Cisena — Fluente</option><option>Cindau — Nativo</option><option>Cindau — Fluente</option><option>Cinyanja — Nativo</option><option>Cinyanja — Fluente</option>
+            </select>
+          </label>
+          <label class="field"><span>Idiomas selecionados (também podes escrever)</span><input id="languages" type="text" autocomplete="off" placeholder="Ex.: Português — Nativo, Inglês — Intermédio"></label>
+          <p class="field-help">Seleciona uma opção para a adicionar. Podes repetir para incluir vários idiomas e níveis, ou escrever uma opção personalizada.</p>
         </div>
 
         <div class="form-section job-adapter">
