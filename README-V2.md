@@ -49,7 +49,7 @@ npm run preview
 
 ## Validação e publicação
 
-O workflow `.github/workflows/react-v2-check.yml` está preparado para executar `npm install` e `npm run build`. A execução automática ainda não foi confirmada nesta migração.
+O workflow `.github/workflows/react-v2-check.yml` está preparado para executar `npm install` e `npm run build`. O GitHub Actions concluiu com sucesso a compilação (`npm install` e `npm run build`) após as alterações de exportação visual/ATS. A validação em navegadores e a impressão física continuam pendentes.
 
 A V2 **não está publicada nem substituiu a versão principal**. Antes da promoção, validar:
 1. Compilação Vite no GitHub Actions.
