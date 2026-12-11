@@ -44,6 +44,19 @@ function renderCv(){
 function saveCv(){try{localStorage.setItem("cvpro_cv",JSON.stringify(getData()));$("saveStatus").textContent=t("autosaved")}catch(e){$("saveStatus").textContent=t("storageFull")}}
 function loadCv(){try{const d=JSON.parse(localStorage.getItem("cvpro_cv")||"{}");fields.forEach(id=>$(id).value=d[id]||"");(d.experience||[]).forEach(e=>addEntry("experience",e));(d.education||[]).forEach(e=>addEntry("education",e));if(d.template){const radio=document.querySelector(`input[name="template"][value="${d.template}"]`);if(radio)radio.checked=true}photoData=d.photoData||"";if(d.cvPurpose)$("cvPurpose").value=d.cvPurpose;if(d.deliveryMode)$("deliveryMode").value=d.deliveryMode;if(d.exportVersion)$("exportVersion").value=d.exportVersion}catch(e){}renderCv();updateDeliveryAdvice()}
 fields.forEach(id=>$(id).addEventListener("input",()=>{renderCv();saveCv()}));
+function bindPicker(selectId,inputId){
+ const picker=$(selectId), input=$(inputId);
+ picker.addEventListener("change",()=>{
+  const choice=picker.value.trim(); if(!choice)return;
+  const values=input.value.split(",").map(v=>v.trim()).filter(Boolean);
+  if(!values.some(v=>v.toLocaleLowerCase()===choice.toLocaleLowerCase())) values.push(choice);
+  input.value=values.join(", ");
+  picker.value="";
+  input.dispatchEvent(new Event("input",{bubbles:true}));
+ });
+}
+bindPicker("skillPicker","skills");
+bindPicker("languagePicker","languages");
 $("addExperience").addEventListener("click",()=>{addEntry("experience");saveCv()});$("addEducation").addEventListener("click",()=>{addEntry("education");saveCv()});
 function updateDeliveryAdvice(){
  const mode=$("deliveryMode").value, hybrid=mode==="hybrid", physical=mode==="physical"||hybrid;
